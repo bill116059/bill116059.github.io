@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two teams. One budget. What gets funded?</title>
+<meta name="description" content="Two bike rental teams want the same $60,000. Decide which one goes first, change the odds of delivery and compare your call with Will Richtmyer’s.">
+<link rel="canonical" href="https://williamrichtmyer.com/what-gets-funded.html">
+<meta name="theme-color" content="#fbf8f0">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="William Richtmyer">
+<meta property="og:title" content="Two teams. One budget. What gets funded?">
+<meta property="og:description" content="Two bike rental teams want the same $60,000. Decide which one goes first, change the odds of delivery and compare your call with Will Richtmyer’s.">
+<meta property="og:url" content="https://williamrichtmyer.com/what-gets-funded.html">
+<meta property="og:image" content="https://williamrichtmyer.com/assets/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="William Richtmyer, Director of Product">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Libre Baskerville";src:url(assets/fonts/libre-baskerville-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(assets/fonts/libre-baskerville-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--paper:#fbf8f0;--table:#ece7dc;--ink:#14283a;--body:#2c3d4b;--graphite:#5b6874;--rule:#cdd3d6;--rust:#9c4a22;--print:#17405e;--print-ink:#eef4f8;--print-mute:#bcd0e0;--grid:rgba(238,244,248,.075);--serif:Baskerville,"Libre Baskerville","Baskerville Old Face",Georgia,serif;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;--gut:clamp(1.25rem,5vw,4.5rem)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--body);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.6 var(--sans);overflow-x:clip}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--rust)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--paper);padding:.6rem 1rem;z-index:5}
+.skip:focus{top:1rem}
+.wrap{padding-inline:var(--gut)}
+.sheet{background:var(--paper)}
+@media(min-width:72rem){body{background:var(--table)}.sheet{max-width:78rem;margin:1.75rem auto;border:1px solid rgba(20,40,58,.5);box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(20,40,58,.22)}}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:.8rem;border-bottom:1px solid var(--rule)}
+.brand{font:700 1.9rem/1 var(--serif);letter-spacing:-.06em;text-decoration:none;padding-block:.5rem}
+.brand span{color:var(--rust)}
+.top nav{display:flex;flex-wrap:wrap;column-gap:clamp(1rem,2.4vw,2rem)}
+.top nav a{font-weight:600;font-size:1rem;text-decoration:none;padding-block:.65rem;border-bottom:2px solid transparent}
+.top nav a[aria-current]{border-bottom-color:var(--ink)}
+.tag{font:600 .95rem/1.4 var(--sans);letter-spacing:0;color:var(--graphite)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lead{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.45;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 2rem}
+.links a{font-weight:600;display:inline-block;padding-block:.6rem}
+.linkbtn{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:.6rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:pointer}
+.linkbtn:hover{color:var(--rust)}
+/* footer title block */
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 3rem;align-items:end;padding-block:1.75rem 2rem;border-top:1px solid var(--rule)}
+.fine{font-size:.875rem;color:var(--graphite);max-width:34em}
+.foot .links{margin-top:.35rem}
+.tb{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--ink)}
+.tb div{padding:.45rem .85rem .55rem;border-left:1px solid var(--ink)}
+.tb div:first-child{border-left:0}
+.tb dt{font:500 .8125rem/1.3 var(--mono);color:var(--graphite)}
+.tb dd{font-size:.9375rem;font-weight:600;color:var(--ink);white-space:nowrap}
+@media(max-width:44rem){.foot{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tb dd{white-space:normal}}
+.print{background-color:var(--print);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--print-ink)}
+.print :focus-visible{outline-color:white}
+.ledger{width:100%;border-collapse:collapse;font-size:1rem}
+.ledger caption{text-align:left;font:500 .8125rem/1.4 var(--mono);color:var(--graphite);padding-bottom:.4rem}
+.ledger th,.ledger td{padding:.6em 0;text-align:left;font-weight:500;border-bottom:1px solid var(--rule)}
+.ledger td{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;padding-left:1em}
+.ledger tr:last-child>*{border-bottom:0;color:var(--rust);font-weight:600}
+.by{color:var(--graphite);font-size:.95rem}
+.next{border-top:1px solid var(--rule);margin-top:3rem;padding-top:2rem}
+.next h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin-top:.35em}
+@media print{.top nav,.skip,.linkbtn{display:none}body,.sheet{background:#fff}.sheet{border:0;box-shadow:none;margin:0}.print{background:#fff;color:#000}.print h2,.print .big{color:#000}}
+/* Funding decision */
+.budget{max-width:70rem;margin:auto;padding-block:clamp(1.25rem,3vw,2.75rem) clamp(2.5rem,5vw,4rem)}
+.opening{max-width:52rem}
+.opening .tag{margin-top:1rem}
+.opening h1{font-size:clamp(2.15rem,1.5rem + 3vw,3.8rem);margin:.32em 0}
+.opening .lead{margin-top:1.25rem;max-width:37em}
+.proposals,.result{margin-block:2rem;padding:clamp(1.2rem,3vw,2.25rem)}
+.proposals{border:1px solid var(--ink)}
+.boardtitle,.label,.pitch dl div,.actions{display:flex;justify-content:space-between;align-items:baseline;gap:.875rem}
+.boardtitle h2,.decision h2{font-size:clamp(1.5rem,1.15rem + 1.25vw,2.1rem);line-height:1.2}
+.boardtitle span{flex:none;color:var(--rust);font:500 .85rem var(--mono)}
+.pitches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.35rem;border-block:1px solid var(--rule)}
+.pitch{display:flex;flex-direction:column;padding:1.4rem 2rem 1.6rem 0}
+.pitch+.pitch{padding:1.4rem 0 1.6rem 2rem;border-left:1px solid var(--rule)}
+.pitch h3{margin:0 0 .5rem;font:600 1.25rem/1.3 var(--sans);color:var(--ink)}
+.pitch p{margin-bottom:1rem;line-height:1.5}
+.pitch dl{margin-top:auto}
+.pitch dl div{padding:.5rem 0;border-top:1px solid var(--rule);font-size:.98rem;line-height:1.35}
+.pitch dd{flex:none;color:var(--ink);font:500 1.12rem var(--mono)}
+.budget button{min-height:46px;border:1px solid var(--ink);font:600 1rem/1.35 var(--sans);padding:.75rem 1rem;border-radius:0;cursor:pointer}
+.pitch button{margin-top:.9rem;background:var(--paper);color:var(--ink)}
+.pitch button[aria-pressed="true"],.pitch button:hover{background:var(--ink);color:var(--paper)}
+.pitch button[aria-pressed="true"]::before{content:"✓ ";font-weight:700}
+.assume,.download{font-size:.97rem;line-height:1.55;color:var(--graphite)}
+.assume{margin-top:1.1rem}
+.result .boardtitle span,.result .hint{color:var(--print-mute)}
+.result .boardtitle h2{color:white}
+#feedback{margin:1rem 0 1.4rem;max-width:44em}
+.assess{border-top:1px solid #7092a9;padding-top:1.2rem}
+.label{font-size:1rem;font-weight:600;line-height:1.4}
+.label output{font:500 1.25rem var(--mono);color:white}
+#chance{width:100%;height:44px;margin:0;accent-color:#f5c79d;cursor:pointer}
+.hint{font-size:.95rem}
+.bars{display:grid;gap:.9rem;padding:1.35rem 0}
+.barrow{display:grid;grid-template-columns:9rem 1fr 6rem;align-items:center;gap:.9rem;font-size:1rem}
+.barrow b{text-align:right;font:500 1.08rem var(--mono)}
+.track{background:#416581;height:.85rem}
+.track i{display:block;height:100%;background:#f6cda8}
+#repairsBar{background:#e2edf5}
+#comparison{border-top:1px solid #7092a9;padding-top:1.1rem;color:white;font-weight:600}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:1rem}
+.budget .actions button{border-color:var(--print-ink);background:var(--print);color:white}
+.budget .actions button:hover{background:var(--print-ink);color:var(--print)}
+.decision,.budget .next{max-width:42rem;margin-inline:auto}
+.decision{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.7}
+.decision h2{margin-top:2.1rem}
+.decision p,.decision table{margin-top:1.1em}
+.decision .ledger th span{display:block;font:.92rem/1.6 var(--mono)}
+.decision .ledger td{font-size:1.125rem}
+.download{border-top:1px solid var(--rule);padding-top:1.4rem}
+@media(max-width:47rem){
+.pitches{display:block}
+.pitch,.pitch+.pitch{padding:1.2rem 0}
+.pitch+.pitch{border-left:0;border-top:1px solid var(--ink)}
+.barrow{grid-template-columns:1fr auto;gap:.25rem}
+.track{grid-row:2;grid-column:1/-1}
+.boardtitle span{display:none}
+.result,.proposals{margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);border-inline:0}
+}
+@media print{.result,.budget button{display:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Two teams. One budget. What gets funded?","description":"Two bike rental teams want the same $60,000. Decide which one goes first, change the odds of delivery and compare your call with Will Richtmyer’s.","url":"https://williamrichtmyer.com/what-gets-funded.html","author":{"@type":"Person","@id":"https://williamrichtmyer.com/#person","name":"William Richtmyer","url":"https://williamrichtmyer.com/"},"image":"https://williamrichtmyer.com/assets/og.png?v=2","inLanguage":"en","datePublished":"2026-12-17T13:45:35-05:00","dateModified":"2026-12-17T13:45:35-05:00","about":["Product leadership","Cost of delay","Delivery risk"]}</script>
+</head>
+<body>
+<div class="sheet">
+<a class="skip" href="#main">Skip to content</a><header class="top wrap"><a class="brand" href="/" aria-label="William Richtmyer, home">WR<span>.</span></a><nav aria-label="Main"><a href="/">Home</a><a href="about.html">About</a><a href="notes.html" aria-current="page">Notes</a><a href="https://www.linkedin.com/in/williamrichtmyer" rel="me noopener">LinkedIn</a></nav></header>
+<main id="main" tabindex="-1">
+<article class="budget wrap">
+<header class="opening">
+<p class="links"><a href="notes.html">All notes</a></p>
+<p class="tag">Product leadership</p>
+<h1>Two teams. One budget. What gets funded?</h1>
+<p class="by">By <a href="about.html">Will Richtmyer</a>. Fictional exercise.</p>
+<p class="lead">You run product for a group of bike rental shops. You have $60,000 for one project. Both cost the same. The other team has to wait six weeks.</p>
+</header>
+<section class="proposals" aria-labelledby="first">
+<div class="boardtitle"><h2 id="first">Which team goes first?</h2><span>01 / 02</span></div>
+<div class="pitches">
+<section class="pitch">
+<h3>Guest checkout</h3>
+<p>Riders pick a bike and a date, then leave when we ask for a password. Let them book without an account.</p>
+<dl><div><dt>Weekly gain</dt><dd>$6,000</dd></div><div><dt>Chance of delivering on time</dt><dd>50%</dd></div></dl>
+<button hidden type="button" data-fund="checkout" aria-controls="result" aria-pressed="false">Fund guest checkout</button>
+</section>
+<section class="pitch">
+<h3>Repair updates</h3>
+<p>A mechanic finishes a repair at 9 a.m. The bike still shows as unavailable at 3 p.m. Put it back online as soon as it’s ready.</p>
+<dl><div><dt>Weekly gain</dt><dd>$4,000</dd></div><div><dt>Chance of delivering on time</dt><dd>90%</dd></div></dl>
+<button hidden type="button" data-fund="repairs" aria-controls="result" aria-pressed="false">Fund repair updates</button>
+</section>
+</div>
+<p class="assume">Each gain is extra rental income after operating costs. An on-time launch earns six weeks of that gain before the second project arrives. A late launch earns nothing in that window.</p>
+</section>
+
+<section id="result" class="result print" hidden aria-labelledby="sensitivity">
+<div class="boardtitle"><h2 id="sensitivity" tabindex="-1">What would change your mind?</h2><span>02 / 02</span></div>
+<p id="feedback"></p>
+<div class="assess">
+<div class="label"><label for="chance">Chance of launching checkout on time</label><output id="percent" for="chance">50%</output></div>
+<input id="chance" type="range" min="0" max="100" step="5" value="50" aria-describedby="scenario">
+<p class="hint" id="scenario">Try 60% and 80%. Repair updates stay at 90%.</p>
+<div class="bars" aria-hidden="true">
+<div class="barrow"><span>Guest checkout</span><div class="track"><i id="checkoutBar"></i></div><b id="checkoutAmt"></b></div>
+<div class="barrow"><span>Repair updates</span><div class="track"><i id="repairsBar"></i></div><b id="repairsAmt"></b></div>
+</div>
+<p id="comparison" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="actions"><button type="button" id="trial">Try 80%</button><button type="button" id="reset">Start over</button></div>
+</div>
+</section>
+
+<div class="decision">
+<h2>My call</h2>
+<p>I’d fund repair updates first. The checkout pitch has the bigger number. I’d ask both leads, <strong>“What would it cost to wait six weeks?”</strong></p>
+<table class="ledger">
+<caption>Expected cost of waiting at the original odds</caption>
+<tbody>
+<tr><th scope="row">Guest checkout <span>$6,000 × 6 × 50%</span></th><td>$18,000</td></tr>
+<tr><th scope="row">Repair updates <span>$4,000 × 6 × 90%</span></th><td>$21,600</td></tr>
+</tbody>
+</table>
+<p>Putting repaired bikes back online has a $3,600 edge. At a 60% chance of shipping checkout on time, it’s a tie. Above 60%, I’d switch. Both projects cost the same, so the $60,000 cancels out when I compare the order.</p>
+<h2>What I’d ask the two leads to do on Monday</h2>
+<p>Say a rider gave up at the password screen. Before I give the checkout team credit for winning back that rental, I’d ask them to show me the bike. Did we actually have a medium road bike ready for Saturday?</p>
+<p>I’d ask the checkout lead to walk through abandoned bookings with riders. I’d ask the repair lead to match those dates and bike sizes to the shop logs. Then I’d have them bring me one estimate of the extra rentals we could actually fill. It’s surprisingly easy for two teams to count the same rider twice.</p>
+<p>I owe the team that’s waiting a decision date. We’d meet again on Friday. If the checkout lead can show me a smaller change that clears the 60% mark and keeps the same weekly gain, I’ll change the order before we start.</p>
+<p class="download"><a href="what-gets-funded.json">Download the fictional case (JSON)</a> to give an AI assistant the same decision without my answer.</p>
+</div>
+<aside class="next" aria-label="Next note"><p class="tag">Read next</p><h2><a href="checking-ai-answers.html">How fast can you check the answer?</a></h2></aside>
+</article>
+</main>
+<footer class="foot wrap"><div><p class="fine">Personal site. Views are my own, not my employer's. All examples use fictional data.</p><p class="links"><a href="https://www.linkedin.com/in/williamrichtmyer" rel="me noopener">LinkedIn</a><a href="https://github.com/bill116059" rel="me noopener">GitHub</a><a href="llms.txt">llms.txt</a></p></div><dl class="tb" aria-label="Title block"><div><dt>Name</dt><dd>William Richtmyer</dd></div><div><dt>Role</dt><dd>Director of Product</dd></div><div><dt>Sheet</dt><dd>3 of 3, detail D</dd></div></dl></footer>
+</div>
+
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const choices = Array.from(document.querySelectorAll('[data-fund]'));
+  const chance = get('chance');
+  const usd = value => '$' + value.toLocaleString('en-US');
+  const weeks = 6, checkoutWeekly = 6000, repairWeekly = 4000, repairOdds = 90;
+  function compare() {
+    const pct = Number(chance.value);
+    const max = weeks * checkoutWeekly;
+    const checkout = max * pct / 100;
+    const repairs = weeks * repairWeekly * repairOdds / 100;
+    const gap = Math.abs(checkout - repairs);
+    const winner = checkout > repairs ? 'Guest checkout' : 'Repair updates';
+    get('percent').value = pct + '%';
+    chance.setAttribute('aria-valuetext', pct + ' percent');
+    for (const [key, value] of [['checkout', checkout], ['repairs', repairs]]) {
+      get(key + 'Amt').textContent = usd(value);
+      get(key + 'Bar').style.width = (value / max * 100) + '%';
+    }
+    const summary = 'Expected six-week gain at ' + pct + '% for checkout. Guest checkout ' + usd(checkout) + '. Repair updates ' + usd(repairs) + '. ';
+    get('comparison').textContent = summary + (gap === 0 ? 'It’s a tie.' : winner + ' leads by ' + usd(gap) + '.');
+  }
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      for (const other of choices) other.setAttribute('aria-pressed', String(other === button));
+      get('feedback').textContent = button.dataset.fund === 'checkout'
+        ? 'You chose guest checkout. It has the bigger weekly upside. How confident would you need to be in the launch date to put it first?'
+        : 'You chose repair updates. That’s my starting pick, too. How much better would the checkout team’s odds need to get for you to switch?';
+      chance.value = chance.defaultValue;
+      get('result').hidden = false;
+      compare();
+      get('sensitivity').focus({preventScroll:true});
+      get('result').scrollIntoView({block:'start'});
+    });
+    button.hidden = false;
+  }
+  chance.addEventListener('input', compare);
+  get('trial').addEventListener('click', () => { chance.value = '80'; compare(); });
+  get('reset').addEventListener('click', () => {
+    chance.value = chance.defaultValue;
+    get('result').hidden = true;
+    for (const b of choices) b.setAttribute('aria-pressed','false');
+    choices[0].focus({preventScroll:true});
+    document.querySelector('.proposals').scrollIntoView({block:'start'});
+  });
+})();
+</script>
+</body>
+</html>

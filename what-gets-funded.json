@@ -1,0 +1,33 @@
+{
+  "title": "Two teams. One budget. What gets funded?",
+  "author": "William Richtmyer",
+  "url": "https://williamrichtmyer.com/what-gets-funded.html",
+  "fictional": true,
+  "currency": "USD",
+  "scenario": "A group of bike rental shops can fund one project now. The second project must wait six weeks.",
+  "budget_now": 60000,
+  "project_cost_each": 60000,
+  "weeks_of_delay": 6,
+  "assumptions": [
+    "Weekly gains are additional rental income after operating costs.",
+    "An on-time launch earns six full weeks of gains. A late launch earns zero during that window.",
+    "Assume both projects go ahead. Compare only the effect of their order."
+  ],
+  "projects": [
+    {
+      "id": "checkout",
+      "name": "Guest checkout",
+      "change": "Let riders book without creating an account.",
+      "weekly_gain": 6000,
+      "on_time_probability": 0.5
+    },
+    {
+      "id": "repairs",
+      "name": "Repair updates",
+      "change": "List repaired bikes as soon as mechanics finish work.",
+      "weekly_gain": 4000,
+      "on_time_probability": 0.9
+    }
+  ],
+  "task": "Choose a project to fund first. Compare the expected cost of waiting for each. At what probability would the projects tie? What if checkout has an 80% chance of launching on time? Name one assumption the two teams should test together."
+}

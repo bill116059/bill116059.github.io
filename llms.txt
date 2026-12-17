@@ -20,9 +20,12 @@ Will still plays lacrosse. His dad played until he was 80, and Will is aiming fo
 
 - [Home](https://williamrichtmyer.com/): Short bio, the featured exercise and life outside work.
 - [About](https://williamrichtmyer.com/about.html): Work history, education and life outside work.
-- [Notes](https://williamrichtmyer.com/notes.html): Index of notes.
+- [Notes](https://williamrichtmyer.com/notes.html): Four notes on product leadership, investment technology and AI.
 
 ## Notes and exercises
+
+- [Two teams. One budget. What gets funded?](https://williamrichtmyer.com/what-gets-funded.html): When coaching product managers, Will asks what it would cost to wait. In a fictional bike rental business, compare two projects, change the odds of delivery and see when he would switch his decision.
+- [Funding case (JSON)](https://williamrichtmyer.com/what-gets-funded.json): The fictional proposals, assumptions and questions without the answer.
 
 - [How fast can you check the answer?](https://williamrichtmyer.com/checking-ai-answers.html): Would you send it? Three fictional reports show operating costs going from $50M to $46M. Only the footnote changes. A $4 million reclassification turns an apparent 8% drop into no change.
 - [Exercise cases (JSON)](https://williamrichtmyer.com/exercises/would-you-send-it/cases.json): The three reports, the task and the response format, without answers.
