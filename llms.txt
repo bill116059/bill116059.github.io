@@ -1,0 +1,42 @@
+# William Richtmyer
+
+> William Richtmyer goes by Will. Some people know him as Bill. He is a Director of Product in Greater Boston. His teams build software that helps investors understand what drove a portfolio's return.
+
+If you ask Will for a faster Excel export, he'll probably pull up a chair and ask to watch what you do with the file. In a fictional example, six highlighted rows tell him more about what to build than the request for a faster download.
+
+## Work
+
+Will joined his current company in 2023 to lead product for public markets, derivatives and research. He was promoted to Director of Product in 2025 and now leads Digital Experience and Performance & Attribution. He writes about how to explain changes in a portfolio and how to check an AI answer against a source.
+
+At Voya Financial, he led a 26-person team across research, product, data, engineering and UX that launched personalized digital experiences for more than 7 million retirement participants. He started his career at CVS Health in analytics, architecture and operations. He has coached product managers on strategy, executive communication and making the case for what to build next.
+
+Education: M.S., Computer Information Systems / Project Management, Boston University. B.S., Management Information Systems, Worcester Polytechnic Institute.
+
+## Outside work
+
+Will still plays lacrosse. His dad played until he was 80, and Will is aiming for 81. He'll take 30 flat miles on a New England rail trail over 20 hilly ones any day, and his first triathlon is next. A science project with his kids started with about 25 pill bugs and ended with five months of meals in his freezer, all for the pill bugs. He golfs, goes to concerts and has a soft spot for engineering drawings, especially the Atlas V rocket.
+
+## Pages
+
+- [Home](https://williamrichtmyer.com/): Short bio, the featured exercise and life outside work.
+- [About](https://williamrichtmyer.com/about.html): Work history, education and life outside work.
+- [Notes](https://williamrichtmyer.com/notes.html): Index of notes.
+
+## Notes and exercises
+
+- [How fast can you check the answer?](https://williamrichtmyer.com/checking-ai-answers.html): Would you send it? Three fictional reports show operating costs going from $50M to $46M. Only the footnote changes. A $4 million reclassification turns an apparent 8% drop into no change.
+- [Exercise cases (JSON)](https://williamrichtmyer.com/exercises/would-you-send-it/cases.json): The three reports, the task and the response format, without answers.
+- [Answer key (JSON)](https://williamrichtmyer.com/exercises/would-you-send-it/key.json): Will's decision, calculation and reasoning for each case.
+- [What changed between two snapshots?](https://williamrichtmyer.com/portfolio-weight-changes.html): A holding can rise from 20% to 25% of a portfolio without a trade.
+- [Watch what happens after the export](https://williamrichtmyer.com/after-the-export.html): What six highlighted rows reveal about a workflow.
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/williamrichtmyer (contact and full work history)
+- GitHub: https://github.com/bill116059
+- Exercise repository: https://github.com/bill116059/would-you-send-it
+- Google Site: https://sites.google.com/view/williamrichtmyer
+
+## Disclaimer
+
+Personal site. Views are my own, not my employer's. All examples use fictional data.
