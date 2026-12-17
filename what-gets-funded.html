@@ -139,7 +139,7 @@ a:hover{color:var(--rust)}
 }
 @media print{.result,.budget button{display:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Two teams. One budget. What gets funded?","description":"Two bike rental teams want the same $60,000. Decide which one goes first, change the odds of delivery and compare your call with Will Richtmyer’s.","url":"https://williamrichtmyer.com/what-gets-funded.html","author":{"@type":"Person","@id":"https://williamrichtmyer.com/#person","name":"William Richtmyer","url":"https://williamrichtmyer.com/"},"image":"https://williamrichtmyer.com/assets/og.png?v=2","inLanguage":"en","datePublished":"2026-12-17T13:45:35-05:00","dateModified":"2026-12-17T13:45:35-05:00","about":["Product leadership","Cost of delay","Delivery risk"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Two teams. One budget. What gets funded?","description":"Two bike rental teams want the same $60,000. Decide which one goes first, change the odds of delivery and compare your call with Will Richtmyer’s.","url":"https://williamrichtmyer.com/what-gets-funded.html","author":{"@type":"Person","@id":"https://williamrichtmyer.com/#person","name":"William Richtmyer","url":"https://williamrichtmyer.com/"},"image":"https://williamrichtmyer.com/assets/og.png?v=2","inLanguage":"en","datePublished":"2026-12-17T13:45:35-05:00","dateModified":"2026-12-17T13:53:16-05:00","about":["Product leadership","Cost of delay","Delivery risk"]}</script>
 </head>
 <body>
 <div class="sheet">
@@ -176,10 +176,10 @@ a:hover{color:var(--rust)}
 <div class="boardtitle"><h2 id="sensitivity" tabindex="-1">What would change your mind?</h2><span>02 / 02</span></div>
 <p id="feedback"></p>
 <div class="assess">
-<div class="label"><label for="chance">Chance of launching checkout on time</label><output id="percent" for="chance">50%</output></div>
+<div class="label"><label for="chance">Chance of launching checkout on time</label><output id="percent" for="chance" aria-hidden="true">50%</output></div>
 <input id="chance" type="range" min="0" max="100" step="5" value="50" aria-describedby="scenario">
 <p class="hint" id="scenario">Try 60% and 80%. Repair updates stay at 90%.</p>
-<div class="bars" aria-hidden="true">
+<div class="bars" role="group" aria-label="Expected gains over six weeks">
 <div class="barrow"><span>Guest checkout</span><div class="track"><i id="checkoutBar"></i></div><b id="checkoutAmt"></b></div>
 <div class="barrow"><span>Repair updates</span><div class="track"><i id="repairsBar"></i></div><b id="repairsAmt"></b></div>
 </div>
@@ -224,15 +224,16 @@ a:hover{color:var(--rust)}
     const checkout = max * pct / 100;
     const repairs = weeks * repairWeekly * repairOdds / 100;
     const gap = Math.abs(checkout - repairs);
-    const winner = checkout > repairs ? 'Guest checkout' : 'Repair updates';
+    const winner = checkout > repairs ? 'guest checkout' : 'repair updates';
     get('percent').value = pct + '%';
     chance.setAttribute('aria-valuetext', pct + ' percent');
     for (const [key, value] of [['checkout', checkout], ['repairs', repairs]]) {
       get(key + 'Amt').textContent = usd(value);
       get(key + 'Bar').style.width = (value / max * 100) + '%';
     }
-    const summary = 'Expected six-week gain at ' + pct + '% for checkout. Guest checkout ' + usd(checkout) + '. Repair updates ' + usd(repairs) + '. ';
-    get('comparison').textContent = summary + (gap === 0 ? 'It’s a tie.' : winner + ' leads by ' + usd(gap) + '.');
+    get('comparison').textContent = gap === 0
+      ? 'It’s a tie. Both projects have an expected gain of ' + usd(checkout) + ' over six weeks.'
+      : 'At ' + pct + '%, funding ' + winner + ' first adds ' + usd(gap) + ' in expected income over six weeks.';
   }
   for (const button of choices) {
     button.addEventListener('click', () => {
