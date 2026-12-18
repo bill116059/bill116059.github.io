@@ -1,0 +1,130 @@
+name: Search visibility
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'bill116059/bill116059.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check live pages and notify IndexNow of changes
+        shell: python
+        run: |
+          import json, os, re, subprocess, time
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          from urllib.robotparser import RobotFileParser
+          from xml.etree import ElementTree as ET
+
+          host = "williamrichtmyer.com"
+          base = "https://" + host + "/"
+          bots = ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User",
+                  "Googlebot", "bingbot", "DuckDuckBot", "Applebot", "PerplexityBot")
+          agents = {"robots", *(bot.lower() for bot in bots)}
+          push = os.environ["GITHUB_EVENT_NAME"] == "push"
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          def pages(xml):
+              urls = [node.text for node in ET.fromstring(xml).findall(".//{*}loc")]
+              require(len(urls) == len(set(urls)), "Duplicate sitemap URL")
+              for u in urls:
+                  require(u.startswith(base) and re.fullmatch(r"(?:[a-z0-9-]+\.html)?", u[len(base):])
+                          and u not in (base+"404.html", base+"index.html"), "Review public URL in sitemap")
+              return {u: u[len(base):] or "index.html" for u in urls}
+
+          class Head(HTMLParser):
+              def __init__(self, data):
+                  super().__init__()
+                  self.canonicals, self.rules = [], []
+                  self.feed(data.decode("utf-8"))
+                  self.close()
+
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+                      self.canonicals.append(a.get("href"))
+                  if tag == "meta" and a.get("name", "").lower() in agents:
+                      self.rules.append(a.get("content", ""))
+
+          current = pages(Path("sitemap.xml").read_bytes())
+          require({base, base+"about.html", base+"notes.html"} <= current.keys(), "Missing primary URL")
+          files = {p.name for p in Path(".").glob("*.html")
+                   if p.name != "404.html" and not re.fullmatch(r"google[0-9a-f]+\.html", p.name)}
+          require(files == set(current.values()), "Public HTML and sitemap disagree")
+          keyfile, = [p for p in Path(".").glob("*.txt") if re.fullmatch("[a-f0-9]{32}", p.stem)]
+          require(keyfile.read_text().strip() == keyfile.stem, "Check IndexNow ownership file")
+          robots = RobotFileParser()
+          robots.parse(Path("robots.txt").read_text().splitlines())
+          require(base+"sitemap.xml" in (robots.site_maps() or []), "No sitemap in robots.txt")
+          changed, removed = set(), set()
+          if push:
+              before = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["before"]
+              require(re.fullmatch("[0-9a-f]{40}", before) and int(before, 16), "Check push history")
+              def git(*args):
+                  return subprocess.check_output(["git", *args], text=True)
+              old = pages(git("show", before+":sitemap.xml"))
+              diff = git("diff", "--name-only", before, "HEAD").splitlines()
+              changed = {u for u, path in current.items() if u not in old or path in diff}
+              removed = old.keys() - current.keys()
+
+          def fetch(url, path):
+              # Wait for Pages to serve this revision before notifying search engines.
+              expected = Path(path).read_bytes()
+              tries = 15 if push else 3
+              for attempt in range(tries):
+                  try:
+                      req = Request(url, headers={"User-Agent":"SiteCheck/1.0 (+"+base+")"})
+                      with urlopen(req, timeout=15) as response:
+                          if response.status == 200 and response.geturl() == url and response.read() == expected:
+                              return response.headers.get_all("X-Robots-Tag", [])
+                  except (URLError, TimeoutError) as error:
+                      print(path, error)
+                  if attempt + 1 < tries:
+                      time.sleep(20)
+              raise RuntimeError("Live file unreachable, redirected or stale: " + path)
+
+          for path in ("robots.txt", "sitemap.xml", keyfile.name):
+              fetch(base+path, path)
+          for url, path in current.items():
+              for bot in bots:
+                  require(robots.can_fetch(bot, url), f"{bot} blocked on {url}")
+              page = Head(Path(path).read_bytes())
+              require(page.canonicals == [url], "Check canonical for " + url)
+              rules = ", ".join(page.rules + fetch(url, path))
+              require(not re.search(r"\b(?:noindex|none|nosnippet|max-snippet\s*:\s*0)\b", rules, re.I),
+                      "Indexing or snippets restricted on " + url)
+              print("Verified", url)
+          for url in removed:
+              try:
+                  with urlopen(url, timeout=15) as response:
+                      require(response.geturl() in current and response.geturl() != url, "Still live: " + url)
+              except HTTPError as error:
+                  if error.code not in (404, 410):
+                      raise
+          urls = sorted(changed | removed)
+          if urls:
+              payload = json.dumps(dict(host=host, key=keyfile.stem, urlList=urls)).encode()
+              req = Request("https://api.indexnow.org/indexnow", data=payload,
+                            headers={"Content-Type":"application/json; charset=utf-8"})
+              with urlopen(req, timeout=30) as response:
+                  require(response.status in (200, 202), "IndexNow submission failed")
+                  print("IndexNow HTTP", response.status, "for", *urls)
+          else:
+              print("No public page changes to submit.")
