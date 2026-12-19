@@ -51,6 +51,16 @@ a:hover{color:var(--rust)}
 .top nav{display:flex;flex-wrap:wrap;column-gap:clamp(1rem,2.4vw,2rem)}
 .top nav a{font-weight:600;font-size:1rem;text-decoration:none;padding-block:.65rem;border-bottom:2px solid transparent}
 .top nav a[aria-current]{border-bottom-color:var(--ink)}
+@media screen and (max-width:44rem){
+  .top{gap:.25rem .75rem;padding-block:.25rem;background:var(--paper)}
+  .top nav{column-gap:clamp(.25rem,2vw,1rem)}
+  .top nav a{min-width:2.75rem;text-align:center;padding-inline:clamp(.25rem,1.5vw,.65rem)}
+  .top nav a[rel~="me"]{display:none}
+}
+@media screen and (max-width:44rem) and (min-height:28rem){
+  html{scroll-padding-top:4.5rem}
+  .top{position:sticky;top:0;z-index:4}
+}
 .tag{font:600 .95rem/1.4 var(--sans);letter-spacing:0;color:var(--graphite)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lead{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.45;color:var(--ink)}
