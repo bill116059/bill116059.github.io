@@ -182,8 +182,16 @@ input[type=range]{width:100%;height:2.75rem;margin:0;accent-color:var(--ink);cur
 .next h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);margin-top:.35em}
 @media(max-width:44rem){.meas{grid-template-columns:minmax(0,1fr);gap:.4rem}.meas div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}}
 @media print{.top nav,.skip,.linkbtn{display:none}body,.sheet{background:#fff}.sheet{border:0;box-shadow:none;margin:0}.print{background:#fff;color:#000}.print h2,.print .big{color:#000}}
+.head{display:grid;grid-template-columns:1fr 5rem;align-items:center}
+.head .portrait{display:block;width:100%;height:auto;grid-area:1/2;border:1px solid var(--rule)}
+.head> :is(h1,.lead,.sub,.links){grid-column:1/-1}
+@media(min-width:48rem){
+.head{grid-template-columns:minmax(0,1fr) min(24vw,17rem);column-gap:clamp(2rem,5vw,5rem)}
+.head .portrait{grid-area:1/2/6/3}
+.head> :is(h1,.lead,.sub,.links){grid-column:1}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://williamrichtmyer.com/about.html","dateModified":"2026-12-18T16:57:33-05:00","mainEntity":{"@type":"Person","@id":"https://williamrichtmyer.com/#person","name":"William Richtmyer","givenName":"William","familyName":"Richtmyer","alternateName":["Will Richtmyer","Bill Richtmyer"],"description":"Will Richtmyer leads product for investment technology in Greater Boston. At Voya Financial he led a team of 26 that launched personalized digital experiences for more than 7 million retirement participants. He still plays lacrosse and is aiming to play at 81.","url":"https://williamrichtmyer.com/","image":"https://williamrichtmyer.com/assets/headshot.jpg","jobTitle":"Director of Product","workLocation":{"@type":"Place","name":"Greater Boston, Massachusetts"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Boston University"},{"@type":"CollegeOrUniversity","name":"Worcester Polytechnic Institute","alternateName":"WPI"}],"knowsAbout":["Product strategy","Investment technology","Portfolio performance attribution","Product management","Enterprise AI"],"sameAs":["https://www.linkedin.com/in/williamrichtmyer","https://github.com/bill116059","https://sites.google.com/view/williamrichtmyer"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://williamrichtmyer.com/about.html","dateModified":"2026-12-25","primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://williamrichtmyer.com/assets/headshot.jpg","width":792,"height":990,"name":"William Richtmyer"},"mainEntity":{"@type":"Person","@id":"https://williamrichtmyer.com/#person","name":"William Richtmyer","givenName":"William","familyName":"Richtmyer","alternateName":["Will Richtmyer","Bill Richtmyer"],"description":"Will Richtmyer leads product for investment technology in Greater Boston. At Voya Financial he led a team of 26 that launched personalized digital experiences for more than 7 million retirement participants. He still plays lacrosse and is aiming to play at 81.","url":"https://williamrichtmyer.com/","image":"https://williamrichtmyer.com/assets/headshot.jpg","jobTitle":"Director of Product","workLocation":{"@type":"Place","name":"Greater Boston, Massachusetts"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Boston University"},{"@type":"CollegeOrUniversity","name":"Worcester Polytechnic Institute","alternateName":"WPI"}],"knowsAbout":["Product strategy","Investment technology","Portfolio performance attribution","Product management","Enterprise AI"],"sameAs":["https://www.linkedin.com/in/williamrichtmyer","https://github.com/bill116059","https://sites.google.com/view/williamrichtmyer"]}}</script>
 </head>
 <body>
 <div class="sheet">
@@ -191,6 +199,7 @@ input[type=range]{width:100%;height:2.75rem;margin:0;accent-color:var(--ink);cur
 <main id="main" tabindex="-1">
 <header class="head wrap">
 <p class="tag">About</p>
+<img class="portrait" src="assets/headshot.jpg" width="792" height="990" alt="William Richtmyer" fetchpriority="high">
 <h1>I lead product for investment technology.</h1>
 <p class="lead">I’m William Richtmyer, a Director of Product in Greater Boston. I go by Will. If you knew me as Bill, you’ve got the right guy.</p>
 <p class="sub">When I coach product managers on a funding pitch, I like to ask, “What would it cost to wait?”</p>
